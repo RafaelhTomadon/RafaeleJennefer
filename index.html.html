@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rafael & Jennefer - 28 de Novembro de 2026. Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do Senhor fez isto. Isaías 41:20">
+    <meta property="og:title" content="Casamento Rafael & Jennefer">
+    <meta property="og:description" content="Celebre conosco no dia 28 de Novembro de 2026">
+    <meta property="og:type" content="website">
+    <title>Rafael & Jennefer — 28.11.2026</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+
+    <style>
+        /* ============================================
+           SISTEMA EDITORIAL — RAFAEL & JENNEFER
+        ============================================ */
+        :root {
+            --green:      #6b8e5f;
+            --green-dark: #4e6b44;
+            --gold:       #b8976a;
+            --ink:        #2a2a28;
+            --ink-mid:    #5a5a55;
+            --ink-light:  #9a9a90;
+            --bg:         #f5f5f3;
+            --white:      #ffffff;
+            --serif:      'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+            --sans:       'Montserrat', system-ui, sans-serif;
+            --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--ink);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            animation: bodyReveal 1.2s var(--ease) both;
+        }
+
+        @keyframes bodyReveal {
+            from { opacity: 0; transform: scale(0.99); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        /* ============================================
+           PROGRESS BAR
+        ============================================ */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 1px;
+            background: var(--green);
+            z-index: 10000;
+            transition: width 0.1s linear;
+            opacity: 0.6;
+        }
+
+        /* ============================================
+           HEADER
+        ============================================ */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 28px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999;
+            transition: all 0.5s var(--ease);
+        }
+
+        .header.scrolled {
+            padding: 18px 60px;
+            background: rgba(245, 245, 243, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 400;
+            letter-spacing: 8px;
+            color: var(--ink);
+        }
+
+        .nav {
+            display: flex;
+            gap: 48px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--ink-mid);
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            transition: color 0.3s var(--ease);
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--green);
+            transition: width 0.4s var(--ease);
+        }
+
+        .nav a:hover,
+        .nav a.active { color: var(--ink); }
+
+        .nav a:hover::after,
+        .nav a.active::after { width: 100%; }
+
+        /* ============================================
+           HERO — FOLHAS BOTÂNICAS ANIMADAS
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: #f5f5f3;
+            overflow: hidden;
+            padding: 140px 40px 100px;
+        }
+
+        /* ── Definições SVG ocultas ── */
+        .hero-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+        /* ── Cada folha é um nó absolutamente posicionado ──
+           O parallax JS atualiza transform diretamente no elemento.
+           O CSS cuida apenas do movimento de brisa via um wrapper interno .leaf-inner ── */
+        .leaf-node {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        /* wrapper interno que recebe a animação de brisa — independente do parallax */
+        .leaf-inner {
+            display: block;
+            transform-origin: 50% 85%;
+            will-change: transform;
+        }
+
+        /* ══ POSICIONAMENTO — Estilo aquarela referência ══
+           Dois grandes arranjos nos cantos superiores + acento inferior-direito */
+        .ln-tl { top: 0;    left: 0;    width: clamp(260px, 30vw, 420px); }
+        .ln-tr { top: 0;    right: 0;   width: clamp(260px, 30vw, 420px); }
+        .ln-br { bottom: 0; right: 0;   width: clamp(80px,   9vw, 130px); }
+
+        /* desativa as classes antigas que não existem mais no HTML */
+        .ln-1,.ln-2,.ln-3,.ln-4,.ln-5,
+        .ln-6,.ln-7,.ln-8,.ln-9,.ln-10,
+        .ln-flower-top { display: none; }
+
+        /* ══ ANIMAÇÕES DE BRISA — aplicadas ao .leaf-inner ══
+           Movimento vertical 2–4px, rotação máx 1°, ease-in-out, loop infinito.
+           Cada folha tem duração e delay únicos para parecer orgânico.           */
+
+        .ln-tl .leaf-inner { animation: sway-a 14s ease-in-out infinite 0s; }
+        .ln-tr .leaf-inner { animation: sway-b 16s ease-in-out infinite 1.2s; }
+        .ln-br .leaf-inner { animation: sway-c 11s ease-in-out infinite 2.8s; }
+
+        /* Sway-A: movimento principal para cima + leve rotação horária */
+        @keyframes sway-a {
+            0%   { transform: translateY(0px)   rotate(0deg); }
+            25%  { transform: translateY(-3px)  rotate(0.5deg); }
+            50%  { transform: translateY(-1px)  rotate(0.2deg); }
+            75%  { transform: translateY(-4px)  rotate(0.7deg); }
+            100% { transform: translateY(0px)   rotate(0deg); }
+        }
+
+        /* Sway-B: oscilação suave, rotação anti-horária */
+        @keyframes sway-b {
+            0%   { transform: translateY(0px)   rotate(0deg); }
+            30%  { transform: translateY(-2px)  rotate(-0.4deg); }
+            60%  { transform: translateY(-4px)  rotate(-0.8deg); }
+            80%  { transform: translateY(-2px)  rotate(-0.3deg); }
+            100% { transform: translateY(0px)   rotate(0deg); }
+        }
+
+        /* Sway-C: folha pequena — movimento mais ágil */
+        @keyframes sway-c {
+            0%   { transform: translateY(0px)   rotate(0deg); }
+            20%  { transform: translateY(-4px)  rotate(0.9deg); }
+            50%  { transform: translateY(-2px)  rotate(0.4deg); }
+            75%  { transform: translateY(-3px)  rotate(0.6deg); }
+            100% { transform: translateY(0px)   rotate(0deg); }
+        }
+
+        /* Sway-D: folha lateral — oscilação lenta e profunda */
+        @keyframes sway-d {
+            0%   { transform: translateY(0px)   rotate(0deg); }
+            35%  { transform: translateY(-3px)  rotate(-0.5deg); }
+            65%  { transform: translateY(-2px)  rotate(-0.3deg); }
+            85%  { transform: translateY(-4px)  rotate(-0.7deg); }
+            100% { transform: translateY(0px)   rotate(0deg); }
+        }
+
+        /* Sway-E: folha de base — movimento mínimo */
+        @keyframes sway-e {
+            0%   { transform: translateY(0px)   rotate(0deg); }
+            40%  { transform: translateY(-2px)  rotate(0.3deg); }
+            70%  { transform: translateY(-3px)  rotate(0.5deg); }
+            100% { transform: translateY(0px)   rotate(0deg); }
+        }
+
+        /* Sway-F: flores do topo — apenas vertical, sem rotação */
+        @keyframes sway-f {
+            0%   { transform: translateY(0px); }
+            45%  { transform: translateY(-4px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ══ FADE-IN DE ENTRADA ══ */
+        .leaf-node {
+            opacity: 0;
+            animation: leafReveal 1.6s var(--ease) forwards;
+        }
+        .ln-tl { animation-delay: 0.05s; }
+        .ln-tr { animation-delay: 0.12s; }
+        .ln-br { animation-delay: 0.30s; }
+
+        @keyframes leafReveal {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Após reveal, o parallax JS assume o transform do .leaf-node ──
+           Precisamos que o nó não conflite com o opacity final ── */
+        .leaf-node.revealed { opacity: 1; animation: none; }
+
+        /* ---- HERO CONTENT ---- */
+        .hero-center {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            animation: riseIn 1.4s var(--ease) 0.2s both;
+        }
+
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-eyebrow {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--green);
+            font-weight: 400;
+            margin-bottom: 32px;
+        }
+
+        .hero-names {
+            font-family: var(--serif);
+            font-size: clamp(4rem, 9vw, 7.5rem);
+            font-weight: 300;
+            letter-spacing: 6px;
+            color: var(--ink);
+            line-height: 1.0;
+        }
+
+        .hero-amp {
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 300;
+            color: var(--gold);
+            display: block;
+            margin: 12px 0;
+            letter-spacing: 2px;
+        }
+
+        .hero-date {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            font-weight: 300;
+            margin-top: 28px;
+        }
+
+        .hero-rule {
+            width: 48px;
+            height: 1px;
+            background: var(--gold);
+            margin: 36px auto;
+            opacity: 0.6;
+        }
+
+        /* Versículo — editorial */
+        .hero-verse {
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .hero-verse p {
+            font-family: var(--serif);
+            font-size: 1.08rem;
+            font-style: italic;
+            font-weight: 300;
+            line-height: 1.85;
+            color: var(--ink-mid);
+            margin-bottom: 18px;
+        }
+
+        .hero-verse-ref {
+            font-family: var(--sans);
+            font-size: 0.68rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--green);
+            font-weight: 400;
+        }
+
+        /* ---- CTA ---- */
+        .hero-cta {
+            margin-top: 52px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 44px;
+            border: 1px solid var(--green);
+            color: var(--green);
+            text-decoration: none;
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: all 0.4s var(--ease);
+            background: transparent;
+        }
+
+        .hero-cta:hover {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        /* ============================================
+           COUNTDOWN — TIPOGRAFIA LIMPA
+        ============================================ */
+        .countdown-wrap {
+            position: relative;
+            z-index: 10;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .countdown-label-top {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .countdown-number {
+            font-family: var(--serif);
+            font-size: clamp(3.8rem, 8vw, 6rem);
+            font-weight: 300;
+            color: var(--ink);
+            line-height: 1;
+            letter-spacing: -1px;
+            /* subtle fade transition when number changes */
+            transition: opacity 0.3s var(--ease);
+        }
+
+        .countdown-number.tick {
+            opacity: 0.4;
+        }
+
+        .countdown-unit {
+            font-family: var(--sans);
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            font-weight: 400;
+        }
+
+        /* dividers between numbers */
+        .countdown-sep {
+            font-family: var(--serif);
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--ink-light);
+            opacity: 0.25;
+            align-self: flex-start;
+            padding-top: 12px;
+        }
+
+        /* ============================================
+           SECTION BASE
+        ============================================ */
+        section {
+            padding: 120px 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--green);
+            font-weight: 400;
+            text-align: center;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            text-align: center;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: var(--ink);
+            margin-bottom: 24px;
+        }
+
+        .section-rule {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 80px;
+            opacity: 0.6;
+        }
+
+        /* ============================================
+           HISTÓRIA — TIMELINE LIMPA
+        ============================================ */
+        .historia-section {
+            background: var(--white);
+        }
+
+        .timeline {
+            max-width: 860px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0; bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, rgba(107,142,95,0.25) 10%, rgba(107,142,95,0.25) 90%, transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 80px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+        }
+
+        .timeline-item.visible { opacity: 1; transform: translateY(0); }
+
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+
+        .timeline-content {
+            width: 45%;
+            padding: 40px 36px;
+        }
+
+        .timeline-date {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--green);
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .timeline-title {
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-text {
+            color: var(--ink-mid);
+            font-size: 0.9rem;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 44px;
+            transform: translateX(-50%);
+            width: 8px; height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            z-index: 2;
+            opacity: 0.7;
+        }
+
+        /* ============================================
+           EVENTO
+        ============================================ */
+        .event-section { background: var(--bg); }
+
+        .locations-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2px;
+        }
+
+        .location-card {
+            background: var(--white);
+            padding: 60px 48px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .location-card:hover { background: #fafaf8; }
+
+        /* ============================================
+           ICON SYSTEM — LUCIDE OUTLINE
+        ============================================ */
+        .icon-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .icon-wrap svg {
+            stroke: var(--green);
+            stroke-width: 1.4;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0.72;
+            transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+        }
+
+        .location-card:hover .icon-wrap svg,
+        .presente-card:hover .icon-wrap svg {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+
+        /* feedback message icons */
+        .msg-icon {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+            animation: iconFadeIn 0.5s var(--ease) both;
+        }
+
+        .msg-icon svg {
+            stroke-width: 1.4;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @keyframes iconFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        /* WhatsApp button icon */
+        .whatsapp-float svg {
+            width: 26px; height: 26px;
+            fill: white;
+            display: block;
+        }
+
+        .location-type {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            color: var(--green);
+            text-transform: uppercase;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .location-name {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+
+        .location-address {
+            font-size: 0.85rem;
+            color: var(--ink-light);
+            line-height: 1.9;
+            margin-bottom: 36px;
+            font-weight: 300;
+        }
+
+        .map-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 32px;
+            border: 1px solid var(--green);
+            color: var(--green);
+            text-decoration: none;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: all 0.35s var(--ease);
+        }
+
+        .map-button:hover {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        /* ============================================
+           PRESENTES
+        ============================================ */
+        .presentes-section { background: var(--white); }
+
+        .presentes-intro {
+            max-width: 560px;
+            margin: 0 auto 80px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--ink-mid);
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .presentes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2px;
+        }
+
+        .presente-card {
+            background: var(--bg);
+            padding: 56px 44px;
+            text-align: center;
+            transition: background 0.3s var(--ease);
+        }
+
+        .presente-card:hover { background: #ededeb; }
+
+        .presente-title {
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+
+        .presente-text {
+            font-size: 0.84rem;
+            color: var(--ink-light);
+            margin-bottom: 32px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .presente-button {
+            display: inline-block;
+            padding: 11px 32px;
+            border: 1px solid var(--ink-mid);
+            color: var(--ink-mid);
+            text-decoration: none;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: all 0.35s var(--ease);
+        }
+
+        .presente-button:hover {
+            border-color: var(--ink);
+            color: var(--ink);
+        }
+
+        /* ============================================
+           RSVP — WHATSAPP
+        ============================================ */
+        .rsvp-section { background: var(--bg); }
+
+        .rsvp-form {
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        /* Subtítulo editorial abaixo da régua */
+        .rsvp-intro {
+            text-align: center;
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-style: italic;
+            font-weight: 300;
+            color: var(--ink-mid);
+            line-height: 1.8;
+            margin-bottom: 52px;
+            max-width: 360px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-group { margin-bottom: 40px; }
+
+        .form-label {
+            display: block;
+            font-size: 0.62rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            margin-bottom: 14px;
+            font-weight: 400;
+            transition: color 0.3s var(--ease);
+        }
+
+        .form-group:focus-within .form-label {
+            color: var(--green);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 0;
+            border: none;
+            border-bottom: 1px solid rgba(0,0,0,0.10);
+            border-radius: 0;
+            font-size: 1.1rem;
+            font-family: var(--serif);
+            font-weight: 300;
+            color: var(--ink);
+            background: transparent;
+            transition: border-color 0.35s var(--ease);
+            -webkit-appearance: none;
+        }
+
+        .form-input::placeholder { color: var(--ink-light); font-style: italic; }
+
+        .form-input:focus {
+            outline: none;
+            border-bottom-color: var(--green);
+        }
+
+        /* ── BOTÃO WHATSAPP ── */
+        .whatsapp-rsvp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            width: 100%;
+            padding: 17px 24px;
+            background: #25D366;
+            color: #ffffff;
+            border: none;
+            border-radius: 0;
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            font-weight: 400;
+            cursor: pointer;
+            margin-top: 12px;
+            position: relative;
+            overflow: hidden;
+            transition:
+                background 0.38s var(--ease),
+                transform 0.22s var(--ease),
+                box-shadow 0.38s var(--ease);
+        }
+
+        /* Shimmer de luz no hover */
+        .whatsapp-rsvp-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent 0%,
+                rgba(255,255,255,0.18) 50%,
+                transparent 100%
+            );
+            transition: left 0.55s var(--ease);
+        }
+
+        .whatsapp-rsvp-btn:hover::before { left: 160%; }
+
+        .whatsapp-rsvp-btn:hover {
+            background: #20bc5a;
+            box-shadow: 0 8px 32px rgba(37,211,102,0.28);
+        }
+
+        .whatsapp-rsvp-btn:active {
+            transform: scale(0.978);
+        }
+
+        .whatsapp-rsvp-btn:disabled {
+            background: var(--ink-light);
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .whatsapp-rsvp-btn svg {
+            flex-shrink: 0;
+            transition: transform 0.35s var(--ease);
+        }
+        .whatsapp-rsvp-btn:hover svg {
+            transform: scale(1.12) rotate(-4deg);
+        }
+
+        /* Hint abaixo do botão */
+        .rsvp-hint {
+            text-align: center;
+            margin-top: 20px;
+            font-family: var(--sans);
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: var(--ink-light);
+            font-weight: 300;
+        }
+
+        /* Mensagem de validação inline */
+        .rsvp-validation {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            font-family: var(--serif);
+            font-size: 0.92rem;
+            font-style: italic;
+            color: var(--gold);
+            animation: fadeSlideUp 0.4s var(--ease) both;
+        }
+        .rsvp-validation.show { display: block; }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           WHATSAPP
+        ============================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            width: 52px; height: 52px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 9998;
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.5);
+        }
+
+        /* ============================================
+           RESPONSIVE — TABLET
+        ============================================ */
+        @media (max-width: 1024px) {
+            .timeline::before { left: 24px; }
+            .timeline-item { flex-direction: column !important; padding-left: 56px; }
+            .timeline-content { width: 100%; }
+            .timeline-dot { left: 24px; top: 16px; }
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px 24px; }
+            .header.scrolled { padding: 14px 24px; }
+            .nav { gap: 24px; }
+            .hero { padding: 120px 24px 80px; }
+            .countdown { gap: 28px; }
+            .countdown-sep { display: none; }
+            .countdown-number { font-size: clamp(3rem, 12vw, 4.5rem); }
+            section { padding: 80px 24px; }
+            .locations-container { grid-template-columns: 1fr; }
+        }
+
+        /* ============================================
+           RESPONSIVE — MOBILE FIRST (≤ 480px)
+           Prioridade total: legibilidade, respiro,
+           hierarquia visual, folhas proporcionais.
+        ============================================ */
+        @media (max-width: 480px) {
+
+            /* ── HEADER: Compacto, sem overflow ── */
+            .header {
+                padding: 16px 20px;
+                align-items: center;
+            }
+            .header.scrolled {
+                padding: 12px 20px;
+            }
+            .logo {
+                font-size: 1.1rem;
+                letter-spacing: 5px;
+            }
+            .nav {
+                gap: 14px;
+            }
+            .nav a {
+                font-size: 0.62rem;
+                letter-spacing: 1.5px;
+            }
+
+            /* ── HERO: Proporções e respiro ── */
+            .hero {
+                padding: 110px 28px 72px;
+                min-height: 100svh; /* usa svh em mobile — exclui barra do browser */
+            }
+
+            /* Folhas: reduz tamanho para não cortar e não sobrepor texto */
+            .ln-tl {
+                width: clamp(180px, 52vw, 240px);
+                top: -10px;
+                left: -10px;
+            }
+            .ln-tr {
+                width: clamp(180px, 52vw, 240px);
+                top: -10px;
+                right: -10px;
+            }
+            .ln-br {
+                width: clamp(60px, 15vw, 90px);
+            }
+
+            /* Eyebrow */
+            .hero-eyebrow {
+                font-size: 0.62rem;
+                letter-spacing: 4px;
+                margin-bottom: 22px;
+            }
+
+            /* Nomes: tamanho legível, sem overflow lateral */
+            .hero-names {
+                font-size: clamp(3rem, 16vw, 4.2rem);
+                letter-spacing: 3px;
+                line-height: 1.05;
+            }
+
+            /* & */
+            .hero-amp {
+                font-size: clamp(1.4rem, 6vw, 2rem);
+                margin: 8px 0;
+            }
+
+            /* Data */
+            .hero-date {
+                font-size: 0.65rem;
+                letter-spacing: 4px;
+                margin-top: 20px;
+            }
+
+            /* Linha divisória */
+            .hero-rule {
+                margin: 28px auto;
+                width: 36px;
+            }
+
+            /* Versículo: fonte menor, mais respirado */
+            .hero-verse {
+                max-width: 320px;
+                padding: 0 4px;
+            }
+            .hero-verse p {
+                font-size: 0.96rem;
+                line-height: 1.8;
+                margin-bottom: 14px;
+            }
+            .hero-verse-ref {
+                font-size: 0.6rem;
+                letter-spacing: 4px;
+            }
+
+            /* CTA */
+            .hero-cta {
+                margin-top: 36px;
+                padding: 13px 36px;
+                font-size: 0.65rem;
+                letter-spacing: 2.5px;
+            }
+
+            /* ── COUNTDOWN: Distribuição 2×2 em telas muito pequenas ── */
+            .countdown-wrap {
+                margin-top: 52px;
+            }
+            .countdown-label-top {
+                font-size: 0.6rem;
+                letter-spacing: 4px;
+                margin-bottom: 28px;
+            }
+            .countdown {
+                gap: 0;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                align-items: flex-start;
+            }
+            /* Em telas ≤ 360px: layout 2×2 */
+            @media (max-width: 360px) {
+                .countdown {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 20px 0;
+                }
+            }
+            .countdown-item {
+                gap: 6px;
+            }
+            .countdown-number {
+                font-size: clamp(2.4rem, 9vw, 3.2rem);
+                letter-spacing: 0;
+            }
+            .countdown-unit {
+                font-size: 0.55rem;
+                letter-spacing: 3px;
+            }
+            .countdown-sep { display: none; }
+
+            /* ── SECTIONS: Padding vertical equilibrado ── */
+            section {
+                padding: 64px 24px;
+            }
+
+            /* Labels e títulos de seção */
+            .section-label {
+                font-size: 0.6rem;
+                letter-spacing: 4px;
+                margin-bottom: 12px;
+            }
+            .section-title {
+                font-size: clamp(1.8rem, 8vw, 2.6rem);
+                letter-spacing: 2px;
+                margin-bottom: 18px;
+            }
+            .section-rule {
+                margin-bottom: 48px;
+            }
+
+            /* ── TIMELINE: Single column, clara e espaçada ── */
+            .timeline::before {
+                left: 16px;
+            }
+            .timeline-item {
+                flex-direction: column !important;
+                padding-left: 40px;
+                margin-bottom: 48px;
+            }
+            .timeline-content {
+                width: 100%;
+                padding: 24px 20px;
+            }
+            .timeline-dot {
+                left: 16px;
+                top: 14px;
+                width: 7px;
+                height: 7px;
+            }
+            .timeline-date {
+                font-size: 0.6rem;
+                letter-spacing: 3px;
+                margin-bottom: 10px;
+            }
+            .timeline-title {
+                font-size: 1.35rem;
+                margin-bottom: 10px;
+            }
+            .timeline-text {
+                font-size: 0.85rem;
+                line-height: 1.8;
+            }
+
+            /* ── CARDS DE EVENTO ── */
+            .locations-container {
+                grid-template-columns: 1fr;
+                gap: 2px;
+            }
+            .location-card {
+                padding: 44px 32px;
+            }
+            .icon-wrap {
+                margin-bottom: 20px;
+            }
+            .location-type {
+                font-size: 0.6rem;
+                letter-spacing: 3px;
+                margin-bottom: 14px;
+            }
+            .location-name {
+                font-size: 1.25rem;
+                margin-bottom: 12px;
+            }
+            .location-address {
+                font-size: 0.82rem;
+                line-height: 1.8;
+                margin-bottom: 28px;
+            }
+            .map-button {
+                padding: 11px 28px;
+                font-size: 0.62rem;
+                letter-spacing: 2.5px;
+            }
+
+            /* ── PRESENTES ── */
+            .presentes-intro {
+                font-size: 0.85rem;
+                line-height: 1.85;
+                margin-bottom: 48px;
+                padding: 0 4px;
+            }
+            .presentes-container {
+                grid-template-columns: 1fr;
+            }
+            .presente-card {
+                padding: 44px 32px;
+            }
+            .presente-title {
+                font-size: 1.2rem;
+            }
+            .presente-text {
+                font-size: 0.82rem;
+                margin-bottom: 24px;
+            }
+            .presente-button {
+                padding: 10px 28px;
+                font-size: 0.62rem;
+                letter-spacing: 2.5px;
+            }
+
+            /* ── RSVP ── */
+            .rsvp-form {
+                padding: 0 4px;
+            }
+            .rsvp-intro {
+                font-size: 0.95rem;
+                margin-bottom: 40px;
+            }
+            .form-label {
+                font-size: 0.6rem;
+                letter-spacing: 2.5px;
+                margin-bottom: 10px;
+            }
+            .form-input {
+                font-size: 1rem;
+                padding: 12px 0;
+            }
+            .whatsapp-rsvp-btn {
+                padding: 16px 20px;
+                font-size: 0.66rem;
+                letter-spacing: 3px;
+                gap: 10px;
+            }
+            .rsvp-hint {
+                font-size: 0.58rem;
+                letter-spacing: 1.8px;
+            }
+
+            /* ── WHATSAPP FLOAT: posição segura ── */
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 48px;
+                height: 48px;
+            }
+        }
+        /* ============================================
+           GIFT BUTTON — LISTA DE PRESENTES
+        ============================================ */
+        .gift-button {
+            display: inline-block;
+            position: relative;
+            padding: 11px 32px;
+            border: 1px solid var(--ink-mid);
+            color: var(--ink-mid);
+            text-decoration: none;
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            overflow: hidden;
+            transition:
+                border-color 0.38s var(--ease),
+                color 0.38s var(--ease),
+                background 0.38s var(--ease);
+        }
+
+        /* Fill suave de fundo no hover — revela da esquerda */
+        .gift-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--ink);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.38s var(--ease);
+            z-index: 0;
+        }
+
+        .gift-button:hover::before { transform: scaleX(1); }
+        .gift-button:hover { color: var(--white); border-color: var(--ink); }
+
+        /* Active — micro-escala tátil */
+        .gift-button:active { transform: scale(0.975); }
+
+        /* Inner wrapper */
+        .gift-btn-inner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Ícones: troca gift → external-link no hover ── */
+        .gift-icon {
+            display: flex;
+            align-items: center;
+            transition:
+                opacity 0.28s var(--ease),
+                transform 0.28s var(--ease);
+        }
+
+        .gift-icon-default {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+        .gift-icon-hover {
+            opacity: 0;
+            transform: scale(0.55) rotate(-20deg);
+            position: absolute;
+            left: 0;
+        }
+
+        .gift-button:hover .gift-icon-default {
+            opacity: 0;
+            transform: scale(0.55) rotate(20deg);
+        }
+        .gift-button:hover .gift-icon-hover {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* Label */
+        .gift-label {
+            transition: letter-spacing 0.38s var(--ease);
+        }
+        .gift-button:hover .gift-label {
+            letter-spacing: 3.5px;
+        }
+
+        /* Linha dourada sutil embaixo — aparece no hover */
+        .gift-underline {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.42s var(--ease) 0.05s;
+            opacity: 0.7;
+            z-index: 2;
+        }
+        .gift-button:hover .gift-underline { width: 100%; }
+
+        @media (max-width: 480px) {
+            .gift-button {
+                padding: 11px 28px;
+                font-size: 0.62rem;
+                letter-spacing: 2.5px;
+            }
+        }
+
+        /* ============================================
+           PIX BUTTON — MICROINTERAÇÃO EDITORIAL
+        ============================================ */
+        .pix-button {
+            display: inline-block;
+            padding: 11px 32px;
+            border: 1px solid var(--ink-mid);
+            color: var(--ink-mid);
+            background: transparent;
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition:
+                border-color 0.4s var(--ease),
+                color 0.4s var(--ease),
+                transform 0.25s var(--ease);
+            /* Reset browser button styles */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            outline: none;
+        }
+
+        .pix-button:hover {
+            border-color: var(--ink);
+            color: var(--ink);
+        }
+
+        .pix-button:active {
+            transform: scale(0.975);
+        }
+
+        /* Estado copiado */
+        .pix-button.pix-copied {
+            border-color: var(--green);
+            color: var(--green);
+            animation: pixConfirm 0.45s var(--ease) both;
+        }
+
+        @keyframes pixConfirm {
+            0%   { transform: scale(1); }
+            35%  { transform: scale(0.965); }
+            70%  { transform: scale(1.018); }
+            100% { transform: scale(1); }
+        }
+
+        /* Inner wrapper — flex para ícone + texto */
+        .pix-btn-inner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        /* ── Ícones: transição cruzada ── */
+        .pix-icon {
+            display: flex;
+            align-items: center;
+            transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+        }
+
+        .pix-icon-copy  { opacity: 1;  transform: scale(1)    rotate(0deg); }
+        .pix-icon-check { opacity: 0;  transform: scale(0.6)  rotate(-15deg); position: absolute; left: 0; }
+
+        .pix-copied .pix-icon-copy  { opacity: 0;  transform: scale(0.6)  rotate(15deg); }
+        .pix-copied .pix-icon-check { opacity: 1;  transform: scale(1)    rotate(0deg); }
+
+        /* ── Labels: transição vertical ── */
+        .pix-label {
+            display: block;
+            transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+        }
+
+        .pix-label-default { opacity: 1;  transform: translateY(0); }
+        .pix-label-copied  { opacity: 0;  transform: translateY(6px); position: absolute; white-space: nowrap; }
+
+        .pix-copied .pix-label-default { opacity: 0;  transform: translateY(-6px); }
+        .pix-copied .pix-label-copied  { opacity: 1;  transform: translateY(0); position: static; }
+
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="logo">R &amp; J</div>
+        <nav class="nav">
+            <a href="#home"      class="nav-link active">Home</a>
+            <a href="#historia"  class="nav-link">História</a>
+            <a href="#evento"    class="nav-link">Evento</a>
+            <a href="#presentes" class="nav-link">Presentes</a>
+            <a href="#rsvp"      class="nav-link">Confirmar</a>
+        </nav>
+    </header>
+
+    <!-- ================ HERO ================ -->
+    <section class="hero" id="home">
+
+        <!-- ════════════════════════════════
+             FOLHAS AQUARELADAS — estilo referência
+        ════════════════════════════════ -->
+
+        <!-- SVG DEFS oculto — filtros aquarela + gradientes sage -->
+        <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Filtro aquarela: borda orgânica irregular -->
+                <filter id="wc" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="4" seed="8" result="noise"/>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+                    <feGaussianBlur in="warped" stdDeviation="0.7" result="blurred"/>
+                    <feComposite in="blurred" in2="SourceGraphic" operator="in"/>
+                </filter>
+                <!-- Filtro mais suave para folhas menores -->
+                <filter id="wcs" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.045 0.065" numOctaves="3" seed="3" result="noise"/>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+
+                <!-- Verde sage escuro (folhas de trás) -->
+                <linearGradient id="wDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%"   stop-color="#7a9e6e" stop-opacity="0.75"/>
+                    <stop offset="50%"  stop-color="#6b8f60" stop-opacity="0.60"/>
+                    <stop offset="100%" stop-color="#5a7850" stop-opacity="0.40"/>
+                </linearGradient>
+                <!-- Verde sage médio -->
+                <linearGradient id="wMid" x1="10%" y1="0%" x2="90%" y2="100%">
+                    <stop offset="0%"   stop-color="#9ab888" stop-opacity="0.65"/>
+                    <stop offset="55%"  stop-color="#88a878" stop-opacity="0.50"/>
+                    <stop offset="100%" stop-color="#728860" stop-opacity="0.32"/>
+                </linearGradient>
+                <!-- Verde sage claro (folhas da frente) -->
+                <linearGradient id="wLight" x1="20%" y1="0%" x2="80%" y2="100%">
+                    <stop offset="0%"   stop-color="#b2cc9e" stop-opacity="0.55"/>
+                    <stop offset="60%"  stop-color="#9aba88" stop-opacity="0.42"/>
+                    <stop offset="100%" stop-color="#82a070" stop-opacity="0.28"/>
+                </linearGradient>
+                <!-- Amarelo-sage (folhas douradas da ref) -->
+                <linearGradient id="wYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%"   stop-color="#c8bc80" stop-opacity="0.50"/>
+                    <stop offset="100%" stop-color="#a8a060" stop-opacity="0.28"/>
+                </linearGradient>
+                <!-- Cinza-verde pálido (algumas folhas muito claras da ref) -->
+                <linearGradient id="wPale" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%"   stop-color="#c2d4b0" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#a8c098" stop-opacity="0.25"/>
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <!-- ══ CANTO SUPERIOR ESQUERDO ══ -->
+        <div class="leaf-node ln-tl">
+            <div class="leaf-inner">
+            <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+
+                <!-- ─ Caules principais ─ -->
+                <path d="M 5 5 Q 45 35 78 72 Q 112 112 128 165 Q 140 205 138 258"
+                      stroke="#7a9068" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.50"/>
+                <path d="M 78 72 Q 130 58 188 62 Q 240 65 298 52"
+                      stroke="#7a9068" stroke-width="0.95" fill="none" stroke-linecap="round" opacity="0.42"/>
+                <path d="M 45 35 Q 95 18 155 22 Q 208 25 262 12"
+                      stroke="#8a9a70" stroke-width="0.85" fill="none" stroke-linecap="round" opacity="0.38"/>
+                <path d="M 112 112 Q 165 105 222 110 Q 270 114 318 102"
+                      stroke="#7a9068" stroke-width="0.85" fill="none" stroke-linecap="round" opacity="0.36"/>
+                <path d="M 128 165 Q 95 182 72 208 Q 55 228 58 260"
+                      stroke="#7a9068" stroke-width="0.85" fill="none" stroke-linecap="round" opacity="0.38"/>
+
+                <!-- ─ FOLHAS — camada de fundo (mais escuras) ─ -->
+                <!-- Folha F1: grande, canto, inclinada -->
+                <g transform="translate(78,72) rotate(-42)" filter="url(#wc)">
+                    <path d="M0,-56 C22,-44 30,-18 30,0 C30,18 22,44 0,56 C-22,44 -30,18 -30,0 C-30,-18 -22,-44 0,-56Z"
+                          fill="url(#wDark)"/>
+                    <line x1="0" y1="-56" x2="0" y2="56" stroke="#5a7850" stroke-width="0.65" opacity="0.40"/>
+                    <path d="M0,-22 Q16,-12 24,0" stroke="#5a7850" stroke-width="0.45" fill="none" opacity="0.28"/>
+                    <path d="M0,8  Q17,18  25,30" stroke="#5a7850" stroke-width="0.45" fill="none" opacity="0.25"/>
+                    <path d="M0,-22 Q-16,-12 -24,0" stroke="#5a7850" stroke-width="0.45" fill="none" opacity="0.28"/>
+                    <path d="M0,8  Q-17,18 -25,30" stroke="#5a7850" stroke-width="0.45" fill="none" opacity="0.25"/>
+                </g>
+                <!-- Folha F2: lateral esquerda do caule principal -->
+                <g transform="translate(45,35) rotate(-28)" filter="url(#wcs)">
+                    <path d="M0,-44 C17,-34 23,-14 23,0 C23,14 17,34 0,44 C-17,34 -23,14 -23,0 C-23,-14 -17,-34 0,-44Z"
+                          fill="url(#wMid)"/>
+                    <line x1="0" y1="-44" x2="0" y2="44" stroke="#5a7850" stroke-width="0.60" opacity="0.35"/>
+                    <path d="M0,-16 Q13,-8 20,2"  stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.25"/>
+                    <path d="M0,-16 Q-13,-8 -20,2" stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.25"/>
+                </g>
+
+                <!-- ─ FOLHAS — galho superior (para direita) ─ -->
+                <!-- F3 primeira do galho sup -->
+                <g transform="translate(155,22) rotate(-58)" filter="url(#wcs)">
+                    <path d="M0,-50 C19,-39 26,-16 26,0 C26,16 19,39 0,50 C-19,39 -26,16 -26,0 C-26,-16 -19,-39 0,-50Z"
+                          fill="url(#wDark)"/>
+                    <line x1="0" y1="-50" x2="0" y2="50" stroke="#5a7850" stroke-width="0.60" opacity="0.38"/>
+                    <path d="M0,-18 Q15,-9 22,2"  stroke="#5a7850" stroke-width="0.42" fill="none" opacity="0.26"/>
+                    <path d="M0,10 Q16,19 23,29"  stroke="#5a7850" stroke-width="0.42" fill="none" opacity="0.22"/>
+                    <path d="M0,-18 Q-15,-9 -22,2" stroke="#5a7850" stroke-width="0.42" fill="none" opacity="0.26"/>
+                    <path d="M0,10 Q-16,19 -23,29" stroke="#5a7850" stroke-width="0.42" fill="none" opacity="0.22"/>
+                </g>
+                <!-- F4 segunda do galho sup, menor -->
+                <g transform="translate(210,18) rotate(-68)" filter="url(#wcs)">
+                    <path d="M0,-40 C15,-31 20,-13 20,0 C20,13 15,31 0,40 C-15,31 -20,13 -20,0 C-20,-13 -15,-31 0,-40Z"
+                          fill="url(#wLight)"/>
+                    <line x1="0" y1="-40" x2="0" y2="40" stroke="#5a7850" stroke-width="0.55" opacity="0.32"/>
+                    <path d="M0,-14 Q12,-7 18,2"  stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.22"/>
+                    <path d="M0,-14 Q-12,-7 -18,2" stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.22"/>
+                </g>
+                <!-- F5 terceira do galho sup -->
+                <g transform="translate(262,12) rotate(-72)" filter="url(#wcs)">
+                    <path d="M0,-34 C13,-26 17,-11 17,0 C17,11 13,26 0,34 C-13,26 -17,11 -17,0 C-17,-11 -13,-26 0,-34Z"
+                          fill="url(#wPale)"/>
+                    <line x1="0" y1="-34" x2="0" y2="34" stroke="#5a7850" stroke-width="0.50" opacity="0.28"/>
+                </g>
+                <!-- F6 ponta do galho sup — muito pequena -->
+                <g transform="translate(298,52) rotate(-78)" filter="url(#wcs)">
+                    <path d="M0,-26 C9,-20 13,-8 13,0 C13,8 9,20 0,26 C-9,20 -13,8 -13,0 C-13,-8 -9,-20 0,-26Z"
+                          fill="url(#wLight)"/>
+                    <line x1="0" y1="-26" x2="0" y2="26" stroke="#5a7850" stroke-width="0.45" opacity="0.25"/>
+                </g>
+
+                <!-- ─ FOLHAS — galho do meio (horizontal) ─ -->
+                <!-- F7 -->
+                <g transform="translate(188,62) rotate(12)" filter="url(#wcs)">
+                    <path d="M0,-46 C17,-36 23,-15 23,0 C23,15 17,36 0,46 C-17,36 -23,15 -23,0 C-23,-15 -17,-36 0,-46Z"
+                          fill="url(#wMid)"/>
+                    <line x1="0" y1="-46" x2="0" y2="46" stroke="#5a7850" stroke-width="0.58" opacity="0.34"/>
+                    <path d="M0,-16 Q14,-8 20,3"  stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.24"/>
+                    <path d="M0,-16 Q-14,-8 -20,3" stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.24"/>
+                </g>
+                <!-- F8 -->
+                <g transform="translate(240,65) rotate(6)" filter="url(#wcs)">
+                    <path d="M0,-38 C14,-29 19,-12 19,0 C19,12 14,29 0,38 C-14,29 -19,12 -19,0 C-19,-12 -14,-29 0,-38Z"
+                          fill="url(#wLight)"/>
+                    <line x1="0" y1="-38" x2="0" y2="38" stroke="#5a7850" stroke-width="0.52" opacity="0.30"/>
+                </g>
+                <!-- F9 ponta direita galho meio -->
+                <g transform="translate(298,52) rotate(-2)" filter="url(#wcs)">
+                    <path d="M0,-30 C11,-23 14,-9 14,0 C14,9 11,23 0,30 C-11,23 -14,9 -14,0 C-14,-9 -11,-23 0,-30Z"
+                          fill="url(#wPale)"/>
+                    <line x1="0" y1="-30" x2="0" y2="30" stroke="#5a7850" stroke-width="0.45" opacity="0.25"/>
+                </g>
+
+                <!-- ─ FOLHAS — galho inferior horizontal ─ -->
+                <!-- F10 -->
+                <g transform="translate(165,105) rotate(10)" filter="url(#wcs)">
+                    <path d="M0,-44 C16,-34 22,-14 22,0 C22,14 16,34 0,44 C-16,34 -22,14 -22,0 C-22,-14 -16,-34 0,-44Z"
+                          fill="url(#wDark)"/>
+                    <line x1="0" y1="-44" x2="0" y2="44" stroke="#5a7850" stroke-width="0.56" opacity="0.32"/>
+                    <path d="M0,-15 Q13,-7 19,3"  stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.23"/>
+                    <path d="M0,-15 Q-13,-7 -19,3" stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.23"/>
+                </g>
+                <!-- F11 -->
+                <g transform="translate(222,110) rotate(4)" filter="url(#wcs)">
+                    <path d="M0,-36 C13,-28 18,-11 18,0 C18,11 13,28 0,36 C-13,28 -18,11 -18,0 C-18,-11 -13,-28 0,-36Z"
+                          fill="url(#wMid)"/>
+                    <line x1="0" y1="-36" x2="0" y2="36" stroke="#5a7850" stroke-width="0.50" opacity="0.28"/>
+                </g>
+                <!-- F12 ponta -->
+                <g transform="translate(270,114) rotate(-4)" filter="url(#wcs)">
+                    <path d="M0,-28 C10,-21 13,-9 13,0 C13,9 10,21 0,28 C-10,21 -13,9 -13,0 C-13,-9 -10,-21 0,-28Z"
+                          fill="url(#wLight)"/>
+                    <line x1="0" y1="-28" x2="0" y2="28" stroke="#5a7850" stroke-width="0.44" opacity="0.22"/>
+                </g>
+                <!-- F13 ponta extrema -->
+                <g transform="translate(318,102) rotate(-10)" filter="url(#wcs)">
+                    <path d="M0,-22 C8,-17 10,-7 10,0 C10,7 8,17 0,22 C-8,17 -10,7 -10,0 C-10,-7 -8,-17 0,-22Z"
+                          fill="url(#wPale)"/>
+                    <line x1="0" y1="-22" x2="0" y2="22" stroke="#5a7850" stroke-width="0.40" opacity="0.20"/>
+                </g>
+
+                <!-- ─ FOLHAS — galho descendo para esquerda-baixo ─ -->
+                <!-- F14 -->
+                <g transform="translate(72,208) rotate(-62)" filter="url(#wcs)">
+                    <path d="M0,-40 C15,-31 19,-13 19,0 C19,13 15,31 0,40 C-15,31 -19,13 -19,0 C-19,-13 -15,-31 0,-40Z"
+                          fill="url(#wMid)"/>
+                    <line x1="0" y1="-40" x2="0" y2="40" stroke="#5a7850" stroke-width="0.52" opacity="0.30"/>
+                    <path d="M0,-14 Q12,-7 18,3"  stroke="#5a7850" stroke-width="0.38" fill="none" opacity="0.22"/>
+                    <path d="M0,-14 Q-12,-7 -18,3" stroke="#5a7850" stroke-width="0.38" fill="none" opacity="0.22"/>
+                </g>
+                <!-- F15 pequena perto do canto inferior -->
+                <g transform="translate(58,260) rotate(-72)" filter="url(#wcs)">
+                    <path d="M0,-30 C11,-23 14,-9 14,0 C14,9 11,23 0,30 C-11,23 -14,9 -14,0 C-14,-9 -11,-23 0,-30Z"
+                          fill="url(#wLight)"/>
+                    <line x1="0" y1="-30" x2="0" y2="30" stroke="#5a7850" stroke-width="0.44" opacity="0.24"/>
+                </g>
+
+            </svg>
+            </div>
+        </div>
+
+        <!-- ══ CANTO SUPERIOR DIREITO ══ (composição ligeiramente diferente — mais densa no topo) -->
+        <div class="leaf-node ln-tr">
+            <div class="leaf-inner">
+            <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" style="overflow:visible; transform:scaleX(-1)">
+
+                <!-- ─ Caules ─ -->
+                <path d="M 5 5 Q 45 35 78 72 Q 112 112 128 165 Q 140 205 138 258"
+                      stroke="#7a9068" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.48"/>
+                <path d="M 78 72 Q 130 58 188 62 Q 240 65 298 52"
+                      stroke="#7a9068" stroke-width="0.95" fill="none" stroke-linecap="round" opacity="0.40"/>
+                <path d="M 45 35 Q 95 18 155 22 Q 208 25 262 12"
+                      stroke="#8a9a70" stroke-width="0.85" fill="none" stroke-linecap="round" opacity="0.36"/>
+                <path d="M 112 112 Q 165 105 222 110 Q 270 114 318 102"
+                      stroke="#7a9068" stroke-width="0.85" fill="none" stroke-linecap="round" opacity="0.34"/>
+                <!-- galho extra no dir — sobe mais alto -->
+                <path d="M 45 35 Q 55 8 90 2 Q 128 -5 175 5 Q 220 12 265 2"
+                      stroke="#8a9a70" stroke-width="0.80" fill="none" stroke-linecap="round" opacity="0.34"/>
+
+                <!-- ─ FOLHAS (mesma estrutura, variações de rotação/grad para parecer diferente) ─ -->
+                <g transform="translate(78,72) rotate(-38)" filter="url(#wc)">
+                    <path d="M0,-56 C22,-44 30,-18 30,0 C30,18 22,44 0,56 C-22,44 -30,18 -30,0 C-30,-18 -22,-44 0,-56Z" fill="url(#wMid)"/>
+                    <line x1="0" y1="-56" x2="0" y2="56" stroke="#5a7850" stroke-width="0.65" opacity="0.38"/>
+                    <path d="M0,-22 Q16,-12 24,0"  stroke="#5a7850" stroke-width="0.45" fill="none" opacity="0.26"/>
+                    <path d="M0,8 Q17,18 25,30"    stroke="#5a7850" stroke-width="0.45" fill="none" opacity="0.22"/>
+                    <path d="M0,-22 Q-16,-12 -24,0" stroke="#5a7850" stroke-width="0.45" fill="none" opacity="0.26"/>
+                    <path d="M0,8 Q-17,18 -25,30"   stroke="#5a7850" stroke-width="0.45" fill="none" opacity="0.22"/>
+                </g>
+                <g transform="translate(45,35) rotate(-22)" filter="url(#wcs)">
+                    <path d="M0,-44 C17,-34 23,-14 23,0 C23,14 17,34 0,44 C-17,34 -23,14 -23,0 C-23,-14 -17,-34 0,-44Z" fill="url(#wDark)"/>
+                    <line x1="0" y1="-44" x2="0" y2="44" stroke="#5a7850" stroke-width="0.60" opacity="0.33"/>
+                    <path d="M0,-16 Q13,-8 20,2"  stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.23"/>
+                    <path d="M0,-16 Q-13,-8 -20,2" stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.23"/>
+                </g>
+                <!-- galho extra superior -->
+                <g transform="translate(90,2) rotate(-80)" filter="url(#wcs)">
+                    <path d="M0,-38 C14,-29 19,-12 19,0 C19,12 14,29 0,38 C-14,29 -19,12 -19,0 C-19,-12 -14,-29 0,-38Z" fill="url(#wLight)"/>
+                    <line x1="0" y1="-38" x2="0" y2="38" stroke="#5a7850" stroke-width="0.52" opacity="0.30"/>
+                </g>
+                <g transform="translate(175,5) rotate(-85)" filter="url(#wcs)">
+                    <path d="M0,-44 C16,-34 22,-14 22,0 C22,14 16,34 0,44 C-16,34 -22,14 -22,0 C-22,-14 -16,-34 0,-44Z" fill="url(#wDark)"/>
+                    <line x1="0" y1="-44" x2="0" y2="44" stroke="#5a7850" stroke-width="0.56" opacity="0.34"/>
+                    <path d="M0,-16 Q14,-8 20,3"  stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.24"/>
+                    <path d="M0,-16 Q-14,-8 -20,3" stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.24"/>
+                </g>
+                <g transform="translate(222,10) rotate(-78)" filter="url(#wcs)">
+                    <path d="M0,-36 C13,-28 18,-11 18,0 C18,11 13,28 0,36 C-13,28 -18,11 -18,0 C-18,-11 -13,-28 0,-36Z" fill="url(#wMid)"/>
+                    <line x1="0" y1="-36" x2="0" y2="36" stroke="#5a7850" stroke-width="0.50" opacity="0.28"/>
+                </g>
+                <g transform="translate(265,2) rotate(-72)" filter="url(#wcs)">
+                    <path d="M0,-28 C10,-21 14,-9 14,0 C14,9 10,21 0,28 C-10,21 -14,9 -14,0 C-14,-9 -10,-21 0,-28Z" fill="url(#wPale)"/>
+                    <line x1="0" y1="-28" x2="0" y2="28" stroke="#5a7850" stroke-width="0.44" opacity="0.24"/>
+                </g>
+                <g transform="translate(155,22) rotate(-60)" filter="url(#wcs)">
+                    <path d="M0,-50 C19,-39 26,-16 26,0 C26,16 19,39 0,50 C-19,39 -26,16 -26,0 C-26,-16 -19,-39 0,-50Z" fill="url(#wDark)"/>
+                    <line x1="0" y1="-50" x2="0" y2="50" stroke="#5a7850" stroke-width="0.60" opacity="0.36"/>
+                    <path d="M0,-18 Q15,-9 22,2"  stroke="#5a7850" stroke-width="0.42" fill="none" opacity="0.25"/>
+                    <path d="M0,10 Q16,19 23,29"  stroke="#5a7850" stroke-width="0.42" fill="none" opacity="0.20"/>
+                    <path d="M0,-18 Q-15,-9 -22,2" stroke="#5a7850" stroke-width="0.42" fill="none" opacity="0.25"/>
+                    <path d="M0,10 Q-16,19 -23,29" stroke="#5a7850" stroke-width="0.42" fill="none" opacity="0.20"/>
+                </g>
+                <g transform="translate(210,18) rotate(-65)" filter="url(#wcs)">
+                    <path d="M0,-40 C15,-31 20,-13 20,0 C20,13 15,31 0,40 C-15,31 -20,13 -20,0 C-20,-13 -15,-31 0,-40Z" fill="url(#wLight)"/>
+                    <line x1="0" y1="-40" x2="0" y2="40" stroke="#5a7850" stroke-width="0.55" opacity="0.30"/>
+                </g>
+                <g transform="translate(262,12) rotate(-70)" filter="url(#wcs)">
+                    <path d="M0,-32 C12,-25 16,-10 16,0 C16,10 12,25 0,32 C-12,25 -16,10 -16,0 C-16,-10 -12,-25 0,-32Z" fill="url(#wPale)"/>
+                    <line x1="0" y1="-32" x2="0" y2="32" stroke="#5a7850" stroke-width="0.48" opacity="0.25"/>
+                </g>
+                <g transform="translate(188,62) rotate(10)" filter="url(#wcs)">
+                    <path d="M0,-46 C17,-36 23,-15 23,0 C23,15 17,36 0,46 C-17,36 -23,15 -23,0 C-23,-15 -17,-36 0,-46Z" fill="url(#wMid)"/>
+                    <line x1="0" y1="-46" x2="0" y2="46" stroke="#5a7850" stroke-width="0.58" opacity="0.32"/>
+                    <path d="M0,-16 Q14,-8 20,3"  stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.22"/>
+                    <path d="M0,-16 Q-14,-8 -20,3" stroke="#5a7850" stroke-width="0.4" fill="none" opacity="0.22"/>
+                </g>
+                <g transform="translate(240,65) rotate(4)" filter="url(#wcs)">
+                    <path d="M0,-36 C13,-28 18,-11 18,0 C18,11 13,28 0,36 C-13,28 -18,11 -18,0 C-18,-11 -13,-28 0,-36Z" fill="url(#wLight)"/>
+                    <line x1="0" y1="-36" x2="0" y2="36" stroke="#5a7850" stroke-width="0.50" opacity="0.28"/>
+                </g>
+                <g transform="translate(298,52) rotate(-6)" filter="url(#wcs)">
+                    <path d="M0,-28 C10,-21 13,-9 13,0 C13,9 10,21 0,28 C-10,21 -13,9 -13,0 C-13,-9 -10,-21 0,-28Z" fill="url(#wPale)"/>
+                    <line x1="0" y1="-28" x2="0" y2="28" stroke="#5a7850" stroke-width="0.44" opacity="0.22"/>
+                </g>
+                <g transform="translate(165,105) rotate(8)" filter="url(#wcs)">
+                    <path d="M0,-42 C15,-33 20,-13 20,0 C20,13 15,33 0,42 C-15,33 -20,13 -20,0 C-20,-13 -15,-33 0,-42Z" fill="url(#wDark)"/>
+                    <line x1="0" y1="-42" x2="0" y2="42" stroke="#5a7850" stroke-width="0.54" opacity="0.30"/>
+                    <path d="M0,-15 Q13,-7 19,3"  stroke="#5a7850" stroke-width="0.38" fill="none" opacity="0.22"/>
+                    <path d="M0,-15 Q-13,-7 -19,3" stroke="#5a7850" stroke-width="0.38" fill="none" opacity="0.22"/>
+                </g>
+                <g transform="translate(222,110) rotate(2)" filter="url(#wcs)">
+                    <path d="M0,-34 C12,-26 17,-11 17,0 C17,11 12,26 0,34 C-12,26 -17,11 -17,0 C-17,-11 -12,-26 0,-34Z" fill="url(#wMid)"/>
+                    <line x1="0" y1="-34" x2="0" y2="34" stroke="#5a7850" stroke-width="0.48" opacity="0.26"/>
+                </g>
+                <g transform="translate(270,114) rotate(-6)" filter="url(#wcs)">
+                    <path d="M0,-26 C9,-20 12,-8 12,0 C12,8 9,20 0,26 C-9,20 -12,8 -12,0 C-12,-8 -9,-20 0,-26Z" fill="url(#wLight)"/>
+                    <line x1="0" y1="-26" x2="0" y2="26" stroke="#5a7850" stroke-width="0.42" opacity="0.20"/>
+                </g>
+                <g transform="translate(318,102) rotate(-12)" filter="url(#wcs)">
+                    <path d="M0,-20 C7,-15 9,-6 9,0 C9,6 7,15 0,20 C-7,15 -9,6 -9,0 C-9,-6 -7,-15 0,-20Z" fill="url(#wPale)"/>
+                    <line x1="0" y1="-20" x2="0" y2="20" stroke="#5a7850" stroke-width="0.38" opacity="0.18"/>
+                </g>
+                <g transform="translate(72,208) rotate(-58)" filter="url(#wcs)">
+                    <path d="M0,-38 C14,-29 18,-12 18,0 C18,12 14,29 0,38 C-14,29 -18,12 -18,0 C-18,-12 -14,-29 0,-38Z" fill="url(#wMid)"/>
+                    <line x1="0" y1="-38" x2="0" y2="38" stroke="#5a7850" stroke-width="0.50" opacity="0.28"/>
+                </g>
+                <g transform="translate(58,260) rotate(-68)" filter="url(#wcs)">
+                    <path d="M0,-28 C10,-21 13,-9 13,0 C13,9 10,21 0,28 C-10,21 -13,9 -13,0 C-13,-9 -10,-21 0,-28Z" fill="url(#wLight)"/>
+                    <line x1="0" y1="-28" x2="0" y2="28" stroke="#5a7850" stroke-width="0.44" opacity="0.22"/>
+                </g>
+
+            </svg>
+            </div>
+        </div>
+
+        <!-- ══ ACENTO INFERIOR DIREITO — ramo dourado delicado ══ -->
+        <div class="leaf-node ln-br">
+            <div class="leaf-inner">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+                <!-- caules -->
+                <path d="M 60 118 Q 56 88 50 65 Q 42 38 35 18"
+                      stroke="#b09858" stroke-width="0.90" fill="none" stroke-linecap="round" opacity="0.48"/>
+                <path d="M 48 64 Q 30 54 14 46"
+                      stroke="#b09858" stroke-width="0.75" fill="none" stroke-linecap="round" opacity="0.38"/>
+                <path d="M 44 82 Q 62 74 80 70"
+                      stroke="#b09858" stroke-width="0.75" fill="none" stroke-linecap="round" opacity="0.38"/>
+                <path d="M 38 42 Q 54 34 72 30"
+                      stroke="#b09858" stroke-width="0.70" fill="none" stroke-linecap="round" opacity="0.34"/>
+                <!-- folhinhas amareladas -->
+                <g transform="translate(35,18) rotate(-28)" filter="url(#wcs)">
+                    <path d="M0,-16 C6,-12 8,-5 8,0 C8,5 6,12 0,16 C-6,12 -8,5 -8,0 C-8,-5 -6,-12 0,-16Z" fill="url(#wYellow)"/>
+                    <line x1="0" y1="-16" x2="0" y2="16" stroke="#9a8040" stroke-width="0.45" opacity="0.32"/>
+                </g>
+                <g transform="translate(14,46) rotate(-52)" filter="url(#wcs)">
+                    <path d="M0,-14 C5,-10 7,-4 7,0 C7,4 5,10 0,14 C-5,10 -7,4 -7,0 C-7,-4 -5,-10 0,-14Z" fill="url(#wYellow)"/>
+                    <line x1="0" y1="-14" x2="0" y2="14" stroke="#9a8040" stroke-width="0.42" opacity="0.28"/>
+                </g>
+                <g transform="translate(80,70) rotate(18)" filter="url(#wcs)">
+                    <path d="M0,-14 C5,-10 7,-4 7,0 C7,4 5,10 0,14 C-5,10 -7,4 -7,0 C-7,-4 -5,-10 0,-14Z" fill="url(#wYellow)"/>
+                    <line x1="0" y1="-14" x2="0" y2="14" stroke="#9a8040" stroke-width="0.42" opacity="0.28"/>
+                </g>
+                <g transform="translate(72,30) rotate(8)" filter="url(#wcs)">
+                    <path d="M0,-13 C5,-10 6,-4 6,0 C6,4 5,10 0,13 C-5,10 -6,4 -6,0 C-6,-4 -5,-10 0,-13Z" fill="url(#wYellow)"/>
+                    <line x1="0" y1="-13" x2="0" y2="13" stroke="#9a8040" stroke-width="0.40" opacity="0.25"/>
+                </g>
+                <!-- bolinhas florais suaves -->
+                <circle cx="35" cy="18" r="3.0" fill="#c8b068" opacity="0.32"/>
+                <circle cx="14" cy="46" r="2.6" fill="#c8b068" opacity="0.26"/>
+                <circle cx="80" cy="70" r="2.5" fill="#c8b068" opacity="0.25"/>
+                <circle cx="72" cy="30" r="2.2" fill="#c8b068" opacity="0.22"/>
+            </svg>
+            </div>
+        </div>
+
+        <!-- Hero content — INALTERADO -->
+        <div class="hero-center">
+            <span class="hero-eyebrow">28 de Novembro de 2026</span>
+
+            <div class="hero-names">
+                <span>Rafael</span>
+                <span class="hero-amp">&amp;</span>
+                <span>Jennefer</span>
+            </div>
+
+            <div class="hero-rule"></div>
+
+            <div class="hero-verse">
+                <p>Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do Senhor fez isto.</p>
+                <span class="hero-verse-ref">Isaías 41:20</span>
+            </div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown-wrap">
+            <p class="countdown-label-top">Contagem Regressiva</p>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">000</span>
+                    <span class="countdown-unit">Dias</span>
+                </div>
+                <span class="countdown-sep">·</span>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-unit">Horas</span>
+                </div>
+                <span class="countdown-sep">·</span>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-unit">Minutos</span>
+                </div>
+                <span class="countdown-sep">·</span>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-unit">Segundos</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="#rsvp" class="hero-cta">Confirme sua Presença &nbsp;→</a>
+    </section>
+
+    <!-- ================ HISTÓRIA ================ -->
+    <section class="historia-section" id="historia">
+        <span class="section-label">Nossa Jornada</span>
+        <h2 class="section-title">Nossa História</h2>
+        <div class="section-rule"></div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">23 de Julho de 2023</div>
+                    <h3 class="timeline-title">O Início</h3>
+                    <p class="timeline-text">No dia 23 de julho de 2023, nossos caminhos se cruzaram na escola. Entre conversas despretensiosas e assuntos aleatórios, surgiu uma sensação inexplicável — aquele sentimento maravilhoso que muitos chamam de amor à primeira vista.<br><br>
+                    No dia seguinte, iniciaram-se as férias, mas a distância física não impediu que nossa conexão continuasse. Seguimos conversando diariamente pelo WhatsApp. Cada notificação trazia consigo um frio na barriga e a alegria de descobrir, pouco a pouco, o quanto éramos especiais um para o outro.<br><br>
+                    Nosso primeiro encontro aconteceu em São Paulo, quando fomos juntos à igreja. Foi um momento marcante e inesquecível. Um dia repleto de significado, que guardamos com carinho em nossa memória. A partir dali, fomos nos conhecendo mais profundamente, e a cada dia, nos apaixonávamos ainda mais.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================ EVENTO ================ -->
+    <section class="event-section" id="evento">
+        <span class="section-label">O Grande Dia</span>
+        <h2 class="section-title">28 de Novembro de 2026</h2>
+        <div class="section-rule"></div>
+
+        <div class="locations-container">
+            <div class="location-card">
+                <div class="icon-wrap">
+                    <!-- Church / Ceremony icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24">
+                        <path d="M12 2v3m0 0l-1.5-1.5M12 5l1.5-1.5M12 5v2"/>
+                        <rect x="9" y="7" width="6" height="4" rx="0.5"/>
+                        <path d="M5 11h14v10H5z"/>
+                        <path d="M9 21v-5a3 3 0 0 1 6 0v5"/>
+                        <path d="M5 11l-1-1m15 1l1-1"/>
+                    </svg>
+                </div>
+                <div class="location-type">Cerimônia</div>
+                <div class="location-name">Assembleia de Deus<br>Ministério de Perus</div>
+                <div class="location-address">
+                    Rua Benedito Alexandre Ribeiro, 234<br>
+                    Jardim Paviotti, Monte Mor — SP<br>
+                    CEP: 13197-650
+                </div>
+                <a href="https://maps.google.com/?q=Rua+Benedito+Alexandre+Ribeiro,+234,+Jardim+Paviotti,+Monte+Mor,+SP" target="_blank" rel="noopener noreferrer" class="map-button">Ver no Mapa</a>
+            </div>
+
+            <div class="location-card">
+                <div class="icon-wrap">
+                    <!-- Reception / Celebration icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24">
+                        <path d="M8 22l4-11 4 11"/>
+                        <path d="M9 17h6"/>
+                        <path d="M12 2c0 2-2 3-2 5s2 2 2 4 2 2 2 4"/>
+                        <path d="M8 6c0 1.5-1.5 2-1.5 3.5S8 11 8 13"/>
+                        <path d="M16 6c0 1.5 1.5 2 1.5 3.5S16 11 16 13"/>
+                    </svg>
+                </div>
+                <div class="location-type">Recepção</div>
+                <div class="location-name">Meu Cantinho</div>
+                <div class="location-address">
+                    Estrada João Lirani, 875<br>
+                    Chácaras Meu Cantinho, Monte Mor — SP<br>
+                    CEP: 13199-364
+                </div>
+                <a href="https://maps.google.com/?q=Estrada+João+Lirani,+875,+Chácaras+Meu+Cantinho,+Monte+Mor,+SP" target="_blank" rel="noopener noreferrer" class="map-button">Ver no Mapa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================ PRESENTES ================ -->
+    <section class="presentes-section" id="presentes">
+        <span class="section-label">Celebre Conosco</span>
+        <h2 class="section-title">Presentes</h2>
+        <div class="section-rule"></div>
+
+        <p class="presentes-intro">
+            Sua presença já é o maior presente. Mas se desejar nos presentear, disponibilizamos as opções abaixo com carinho.
+        </p>
+
+        <div class="presentes-container">
+            <div class="presente-card">
+                <div class="icon-wrap">
+                    <!-- Credit card / PIX icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <line x1="2" y1="10" x2="22" y2="10"/>
+                        <line x1="6" y1="15" x2="10" y2="15"/>
+                        <line x1="14" y1="15" x2="16" y2="15"/>
+                    </svg>
+                </div>
+                <h3 class="presente-title">Chave PIX</h3>
+                <p class="presente-text">Contribua diretamente via PIX para o nosso lar</p>
+                <button class="pix-button" id="pixButton" onclick="copyPix()" aria-label="Copiar chave PIX">
+                    <span class="pix-btn-inner">
+                        <span class="pix-icon pix-icon-copy">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                        </span>
+                        <span class="pix-icon pix-icon-check">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </span>
+                        <span class="pix-label pix-label-default">Copiar chave PIX</span>
+                        <span class="pix-label pix-label-copied">Copiado</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="presente-card">
+                <div class="icon-wrap">
+                    <!-- Gift icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+                        <polyline points="20 12 20 22 4 22 4 12"/>
+                        <rect x="2" y="7" width="20" height="5"/>
+                        <line x1="12" y1="22" x2="12" y2="7"/>
+                        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                    </svg>
+                </div>
+                <h3 class="presente-title">Lista de Presentes</h3>
+                <p class="presente-text">Escolha um presente especial da nossa lista de desejos</p>
+                <a
+                    href="https://www.finalfeliz.de/jennefer-cirilo--rafael-henrique"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gift-button"
+                    aria-label="Ver lista de presentes — abre em nova aba"
+                >
+                    <span class="gift-btn-inner">
+                        <!-- Ícone gift (estado padrão) -->
+                        <span class="gift-icon gift-icon-default">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 12 20 22 4 22 4 12"/>
+                                <rect x="2" y="7" width="20" height="5"/>
+                                <line x1="12" y1="22" x2="12" y2="7"/>
+                                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                            </svg>
+                        </span>
+                        <!-- Ícone external-link (estado hover) -->
+                        <span class="gift-icon gift-icon-hover">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </span>
+                        <span class="gift-label">Ver lista de presentes</span>
+                    </span>
+                    <!-- Linha de progresso no hover -->
+                    <span class="gift-underline" aria-hidden="true"></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================ RSVP ================ -->
+    <section class="rsvp-section" id="rsvp">
+        <span class="section-label">Sua Presença</span>
+        <h2 class="section-title">Confirme sua Presença</h2>
+        <div class="section-rule"></div>
+
+        <p class="rsvp-intro">Diga-nos que você virá. Sua presença tornará este dia ainda mais especial.</p>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+            <div class="form-group">
+                <label class="form-label" for="fullName">Seu nome</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    class="form-input"
+                    placeholder="Como devemos te chamar?"
+                    autocomplete="given-name"
+                    autocapitalize="words"
+                >
+            </div>
+
+            <button type="submit" class="whatsapp-rsvp-btn" id="rsvpWhatsappBtn">
+                <!-- Ícone WhatsApp SVG nativo — sem dependência -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+                Confirmar via WhatsApp
+            </button>
+
+            <p class="rsvp-hint">Você será redirecionado ao WhatsApp</p>
+            <div class="rsvp-validation" id="rsvpValidation">Por favor, informe seu nome antes de continuar.</div>
+        </form>
+    </section>
+
+    <a href="https://wa.me/5519983191689?text=Olá%20Rafael%20e%20Jennefer!%20Confirmo%20minha%20presença%20no%20casamento%20do%20dia%2028%20de%20Novembro%20de%202026." class="whatsapp-float" target="_blank" aria-label="Contato via WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+            document.getElementById('progressBar').style.width = pct + '%';
+        });
+
+        // Countdown with tick animation
+        const WEDDING = new Date('2026-11-28T15:00:00').getTime();
+
+        function pad(n, w = 2) { return String(n).padStart(w, '0'); }
+
+        function setNum(id, val, width) {
+            const el = document.getElementById(id);
+            const newVal = pad(val, width);
+            if (el.textContent !== newVal) {
+                el.classList.add('tick');
+                setTimeout(() => {
+                    el.textContent = newVal;
+                    el.classList.remove('tick');
+                }, 150);
+            }
+        }
+
+        function tick() {
+            const diff = WEDDING - Date.now();
+            if (diff < 0) {
+                document.querySelector('.countdown-wrap').innerHTML =
+                    '<p class="countdown-label-top" style="font-size:1.2rem;font-family:var(--serif);font-weight:300;letter-spacing:4px;">O Grande Dia Chegou</p>';
+                return;
+            }
+            setNum('days',    Math.floor(diff / 86400000),       3);
+            setNum('hours',   Math.floor(diff / 3600000)  % 24,  2);
+            setNum('minutes', Math.floor(diff / 60000)    % 60,  2);
+            setNum('seconds', Math.floor(diff / 1000)     % 60,  2);
+        }
+
+        tick();
+        setInterval(tick, 1000);
+
+        // Header scroll
+        const header = document.getElementById('header');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+        const timelineItems = document.querySelectorAll('.timeline-item');
+
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+
+            header.classList.toggle('scrolled', y > 80);
+
+            sections.forEach(s => {
+                if (s.getBoundingClientRect().top < window.innerHeight * 0.78)
+                    s.classList.add('visible');
+            });
+
+            timelineItems.forEach(t => {
+                if (t.getBoundingClientRect().top < window.innerHeight * 0.82)
+                    t.classList.add('visible');
+            });
+
+            let cur = 'home';
+            sections.forEach(s => {
+                if (y >= s.offsetTop - 200) cur = s.getAttribute('id');
+            });
+            navLinks.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+            });
+        });
+
+        // Smooth scroll
+        navLinks.forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ── Envolve cada SVG de folha no .leaf-inner (para brisa CSS independente do parallax) ──
+        document.querySelectorAll('.leaf-node').forEach((node, i) => {
+            const svg = node.querySelector('svg');
+            if (!svg) return;
+            const inner = document.createElement('div');
+            inner.className = 'leaf-inner';
+            node.insertBefore(inner, svg);
+            inner.appendChild(svg);
+
+            // Marca como revelado após a animação de entrada
+            const delay = parseFloat(getComputedStyle(node).animationDelay || '0') * 1000 + 1700;
+            setTimeout(() => node.classList.add('revealed'), delay);
+        });
+
+        // ── Parallax de mouse — suave e máximo 3px ──
+        // Opera no .leaf-node via translateX/Y separado do .leaf-inner (brisa CSS)
+        const heroEl = document.querySelector('.hero');
+        const leafNodes = document.querySelectorAll('.leaf-node');
+
+        // Intensidade parallax por folha — fundo lento, frente mais responsivo
+        // Valores muito baixos: máx deslocamento ~2-3px
+        const speeds = [
+            { x:  0.014, y:  0.010 }, // ln-tl canto sup esquerdo
+            { x: -0.014, y:  0.010 }, // ln-tr canto sup direito (espelhado)
+            { x: -0.008, y: -0.006 }, // ln-br acento inf direito
+        ];
+
+        let tgtX = 0, tgtY = 0;
+        let curX = 0, curY = 0;
+
+        // Lerpagem suave — fator 0.05 = muito fluido, sem brusquidão
+        const LERP = 0.05;
+
+        heroEl.addEventListener('mousemove', e => {
+            tgtX = e.clientX - window.innerWidth  / 2;
+            tgtY = e.clientY - window.innerHeight / 2;
+        });
+        heroEl.addEventListener('mouseleave', () => { tgtX = 0; tgtY = 0; });
+
+        // Positions por folha para manter a flor centrada
+        const flowerTop = document.querySelector('.ln-flower-top');
+        const flowerOriginalLeft = flowerTop ? '50%' : null;
+
+        function parallaxLoop() {
+            curX += (tgtX - curX) * LERP;
+            curY += (tgtY - curY) * LERP;
+
+            leafNodes.forEach((node, i) => {
+                const s = speeds[i] || { x: 0.010, y: 0.008 };
+                const tx = curX * s.x;
+                const ty = curY * s.y;
+
+                // Aplica apenas translate — não sobrescreve a transformação posicional do ln-flower-top
+                if (node.classList.contains('ln-flower-top')) {
+                    node.style.left = `calc(50% + ${tx}px)`;
+                    node.style.marginTop = `${ty}px`;
+                } else {
+                    node.style.translate = `${tx}px ${ty}px`;
+                }
+            });
+
+            requestAnimationFrame(parallaxLoop);
+        }
+        parallaxLoop();
+
+        // ── PIX BUTTON — microinteração refinada ──
+        let pixTimer = null;
+
+        async function copyPix() {
+            const PIX_KEY = '49294266850';
+            const btn     = document.getElementById('pixButton');
+
+            if (!btn || btn.classList.contains('pix-copied')) return;
+
+            // 1. Copiar para clipboard
+            try {
+                await navigator.clipboard.writeText(PIX_KEY);
+            } catch {
+                // Fallback silencioso para ambientes sem permissão
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = PIX_KEY;
+                    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch { return; }
+            }
+
+            // 2. Vibração suave no mobile (15ms — quase imperceptível, apenas tátil)
+            if (navigator.vibrate) navigator.vibrate(15);
+
+            // 3. Ativar estado visual "copiado"
+            btn.classList.add('pix-copied');
+
+            // 4. Reset após 3s
+            clearTimeout(pixTimer);
+            pixTimer = setTimeout(() => {
+                btn.classList.remove('pix-copied');
+            }, 3000);
+        }
+
+        // ── RSVP — Confirmação via WhatsApp ──
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nameInput  = document.getElementById('fullName');
+            const validation = document.getElementById('rsvpValidation');
+            const name       = nameInput.value.trim();
+
+            // Validação elegante — sem alert, sem borda vermelha
+            if (!name) {
+                validation.classList.add('show');
+                nameInput.focus();
+                setTimeout(() => validation.classList.remove('show'), 3500);
+                return;
+            }
+
+            validation.classList.remove('show');
+
+            // Monta a mensagem com o nome
+            const msg = `Olá, meu nome é ${name}. Confirmo minha presença no casamento. 🌿`;
+            const url = `https://wa.me/5519983191689?text=${encodeURIComponent(msg)}`;
+
+            // Vibração tátil sutil no mobile
+            if (navigator.vibrate) navigator.vibrate(12);
+
+            // Abre WhatsApp em nova aba
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        window.dispatchEvent(new Event('scroll'));
+
+        // Initialize Lucide icons
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    </script>
+</body>
+</html>
